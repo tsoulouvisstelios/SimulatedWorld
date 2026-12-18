@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+venv/
+.streamlit/secrets.toml
+data/recipes/*.json
+data/recipes/*.tmp
+!data/recipes/hotel_outreach.json
+.claude/settings.local.json
+.claude/worktrees/

@@ -1,0 +1,271 @@
+{
+  "schema": 1,
+  "name": "Website cold outreach to hotels",
+  "description": "Test case, brief section 9. 9,600 hotel contacts, 600 got all 4 emails, 0 replies so far, about EUR 1,500 per website, goal 20 websites. Inputs marked is_guess are placeholders.",
+  "n_months": 12,
+  "start_month": 0,
+  "seasonality": null,
+  "count_mode": "random",
+  "inputs": [
+    {
+      "name": "contacts_left",
+      "dist": {
+        "kind": "fixed",
+        "params": {
+          "value": 9000.0
+        }
+      },
+      "is_guess": false,
+      "source": "owner: 9,600 contacts in total, 600 already received all 4 emails",
+      "unit": "count",
+      "description": "People still available to contact. Used up as emails go out (R6)."
+    },
+    {
+      "name": "reply_rate",
+      "dist": {
+        "kind": "beta",
+        "params": {
+          "a": 1.5664227983939498,
+          "b": 321.0871144510926
+        }
+      },
+      "is_guess": true,
+      "source": "guess: 0 replies from 600 contacts so far, about 20% opened; 0.1% to 1% of contacts reply",
+      "unit": "rate",
+      "description": "Share of contacted people who reply."
+    },
+    {
+      "name": "call_rate",
+      "dist": {
+        "kind": "beta",
+        "params": {
+          "a": 3.3728314383171574,
+          "b": 2.706622720530053
+        }
+      },
+      "is_guess": true,
+      "source": "guess: share of repliers who agree to a call",
+      "unit": "rate",
+      "description": "Share of replies that become a call."
+    },
+    {
+      "name": "close_rate",
+      "dist": {
+        "kind": "beta",
+        "params": {
+          "a": 2.997633238418702,
+          "b": 9.487952873270581
+        }
+      },
+      "is_guess": true,
+      "source": "guess: share of calls that buy a website",
+      "unit": "rate",
+      "description": "Share of calls that become a sale."
+    },
+    {
+      "name": "sale_delay_months",
+      "dist": {
+        "kind": "pert",
+        "params": {
+          "low": 1.0,
+          "mode": 2.0,
+          "high": 3.0,
+          "lam": 6.4
+        }
+      },
+      "is_guess": true,
+      "source": "guess: 1 to 3 months from first email to a signed sale",
+      "unit": "months",
+      "description": "Months from contact to sale (rounded to whole months in the world)."
+    },
+    {
+      "name": "payment_delay_months",
+      "dist": {
+        "kind": "pert",
+        "params": {
+          "low": 0.0,
+          "mode": 1.0,
+          "high": 2.0,
+          "lam": 6.4
+        }
+      },
+      "is_guess": true,
+      "source": "guess: customer pays 0 to 2 months after the sale",
+      "unit": "months",
+      "description": "Months from sale to money in the bank."
+    },
+    {
+      "name": "price",
+      "dist": {
+        "kind": "lognormal",
+        "params": {
+          "mu": 7.292809389830174,
+          "sigma": 0.15819305247224313
+        }
+      },
+      "is_guess": false,
+      "source": "owner: about EUR 1,500 per website (range is rounding, not a guess)",
+      "unit": "money",
+      "description": "Price of one website in EUR."
+    },
+    {
+      "name": "build_cost",
+      "dist": {
+        "kind": "lognormal",
+        "params": {
+          "mu": 5.703782474656201,
+          "sigma": 0.5408656188293054
+        }
+      },
+      "is_guess": true,
+      "source": "guess: domain, hosting, stock images, plugins per website",
+      "unit": "money",
+      "description": "Cost to deliver one website in EUR."
+    },
+    {
+      "name": "tool_cost",
+      "dist": {
+        "kind": "lognormal",
+        "params": {
+          "mu": 4.382026634673881,
+          "sigma": 0.5408656188293052
+        }
+      },
+      "is_guess": true,
+      "source": "guess: email sending tool, domains, warm-up per month",
+      "unit": "money",
+      "description": "Fixed monthly cost of the outreach set-up in EUR."
+    },
+    {
+      "name": "cost_per_email_contact",
+      "dist": {
+        "kind": "lognormal",
+        "params": {
+          "mu": -3.5654494151481733,
+          "sigma": 0.8112984282439577
+        }
+      },
+      "is_guess": true,
+      "source": "guess: list data and sending cost per person reached",
+      "unit": "money",
+      "description": "Cost for each person reached, EUR."
+    },
+    {
+      "name": "start_cash",
+      "dist": {
+        "kind": "fixed",
+        "params": {
+          "value": 4000.0
+        }
+      },
+      "is_guess": true,
+      "source": "placeholder: owner to confirm in the questionnaire (stage 4)",
+      "unit": "money",
+      "description": "Money in the bank at the start, EUR."
+    },
+    {
+      "name": "owner_hours",
+      "dist": {
+        "kind": "fixed",
+        "params": {
+          "value": 40.0
+        }
+      },
+      "is_guess": true,
+      "source": "placeholder: owner to confirm; hours per month for calls and building",
+      "unit": "hours",
+      "description": "Owner hours per month for sales calls and building sites."
+    },
+    {
+      "name": "hours_per_sale",
+      "dist": {
+        "kind": "lognormal",
+        "params": {
+          "mu": 3.198464827608073,
+          "sigma": 0.38267256635706226
+        }
+      },
+      "is_guess": true,
+      "source": "guess: call, proposal and build time per website",
+      "unit": "hours",
+      "description": "Hours of work per website sold."
+    },
+    {
+      "name": "freelancer_pay",
+      "dist": {
+        "kind": "lognormal",
+        "params": {
+          "mu": 6.608836778604326,
+          "sigma": 0.307618273646762
+        }
+      },
+      "is_guess": true,
+      "source": "guess: monthly pay for one part-time freelancer",
+      "unit": "money",
+      "description": "EUR per freelancer per month."
+    },
+    {
+      "name": "freelancer_dropout",
+      "dist": {
+        "kind": "beta",
+        "params": {
+          "a": 2.0911492338612754,
+          "b": 10.76708264348112
+        }
+      },
+      "is_guess": true,
+      "source": "guess: chance a freelancer is unavailable in a given month",
+      "unit": "rate",
+      "description": "Monthly chance one freelancer is unavailable."
+    }
+  ],
+  "levers": [
+    {
+      "name": "emails_per_month",
+      "current": 600,
+      "description": "People contacted each month (the 600 already sent are not repeated).",
+      "min": 0,
+      "max": 3000,
+      "step": 300
+    },
+    {
+      "name": "freelancers",
+      "current": 0,
+      "description": "Part-time freelancers who build websites.",
+      "min": 0,
+      "max": 2,
+      "step": 1
+    }
+  ],
+  "params": {
+    "start_cash": "start_cash",
+    "fixed_costs": "tool_cost",
+    "price": "price",
+    "unit_cost": "build_cost",
+    "cost_per_contact": "cost_per_email_contact",
+    "payment_delay": "payment_delay_months",
+    "reach": "emails_per_month",
+    "pool": "contacts_left",
+    "rate_1": "reply_rate",
+    "rate_2": "call_rate",
+    "rate_3": "close_rate",
+    "sale_delay": "sale_delay_months",
+    "owner_hours": "owner_hours",
+    "n_people": "freelancers",
+    "hours_per_person": 60,
+    "pay": "freelancer_pay",
+    "unavailable_prob": "freelancer_dropout",
+    "hours_per_sale": "hours_per_sale"
+  },
+  "win": {
+    "metric": "sales_count",
+    "target": 20,
+    "by_month": 12,
+    "window": 3
+  },
+  "disaster": {
+    "loss_limit": 2500.0,
+    "cash_below": 0.0,
+    "is_guess": true
+  }
+}
